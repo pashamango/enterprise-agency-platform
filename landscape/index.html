@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Enterprise Agency Platform — Pavel Cherkashin (landscape)</title>
+<meta name="description" content="Application: Executive Director, Enterprise Agency Platform. Agents as a new mechanism between audience and business — demonstration, model, and cover letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ffffff;
+    --ink:#111111;
+    --graphite:#4a4a4a;
+    --faint:#8a8a8a;
+    --rule:#111111;
+    --hair:#d9d9d9;
+    --red:#b3261e;
+    --sans:"Libre Franklin",-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:"Courier Prime","Courier New",Courier,monospace;
+    --jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--paper);color:var(--ink)}
+  body{font-family:var(--mono);overflow:hidden}
+
+  .deck{
+    height:100dvh;
+    overflow-y:auto;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+    scrollbar-width:none;
+    overscroll-behavior:contain;
+  }
+  .deck::-webkit-scrollbar{display:none}
+  .scene{
+    position:relative;
+    height:100dvh;
+    min-height:100dvh;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:max(28px,env(safe-area-inset-top)) clamp(22px,6vw,72px) calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--paper);
+  }
+  .inner{position:relative;z-index:2;width:100%;max-width:880px;margin:0 auto}
+  .scene-no{
+    position:absolute;top:max(20px,env(safe-area-inset-top));right:clamp(18px,5vw,56px);
+    font-size:11px;letter-spacing:.18em;color:var(--faint);z-index:3;
+  }
+  .slug{font-weight:700;font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em;text-transform:uppercase}
+  .rule{height:2px;background:var(--rule);margin:14px 0 22px;width:64px}
+  p.body{font-size:clamp(15px,4.1vw,19px);line-height:1.65;color:var(--ink);max-width:34em}
+  p.body + p.body{margin-top:1em}
+  .dim{color:var(--graphite)}
+  em{font-style:italic}
+
+  .px{will-change:transform}
+  .bg-frame{
+    position:absolute;z-index:0;pointer-events:none;
+    width:min(118vw,980px);left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    opacity:.16;filter:grayscale(1) contrast(1.05);
+  }
+  .bg-frame img{width:100%;display:block}
+
+  .title-scene{justify-content:flex-start;text-align:center;padding-top:max(6dvh,env(safe-area-inset-top))}
+  .title-kicker{font-size:clamp(11px,3vw,13px);letter-spacing:.34em;text-transform:uppercase;color:var(--graphite)}
+  h1{
+    font-family:var(--sans);font-weight:900;text-transform:uppercase;
+    font-size:min(clamp(44px,13.5vw,118px),11dvh);line-height:.96;letter-spacing:-.015em;
+    margin-top:2.2dvh;
+  }
+  h1 .word{display:block;white-space:nowrap}
+  h1 .word-enterprise{font-size:.90em}
+  h1 .thin{display:block;font-weight:500;white-space:nowrap}
+  .subtitle{margin-top:2.4dvh;font-size:clamp(14px,4vw,20px);line-height:1.5;color:var(--ink)}
+  .subtitle b{white-space:nowrap}
+  .jp{font-family:var(--jp);margin-top:1.4dvh;font-size:clamp(13px,3.6vw,17px);letter-spacing:.28em;color:var(--graphite)}
+  .title-drawing{margin:3dvh auto 0;width:min(76vw,540px,46dvh)}
+  .title-drawing img{width:100%;display:block}
+  .title-drawing figcaption{margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .byline{margin-top:auto;padding-top:3dvh;font-size:clamp(11px,3.2vw,14px);letter-spacing:.06em;line-height:1.7;color:var(--ink)}
+  .byline .nowrap{white-space:nowrap}
+  .swipe-hint{
+    margin-top:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);
+    display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .swipe-hint .arrow{font-size:16px;letter-spacing:0;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  .statement{
+    font-family:var(--sans);font-weight:900;text-transform:uppercase;
+    font-size:clamp(38px,11vw,92px);line-height:1.0;letter-spacing:-.01em;
+  }
+  .statement .strike{position:relative;color:var(--faint);white-space:nowrap}
+  .statement .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--red);
+    transform:rotate(-3deg);
+  }
+  .fade-in{font-size:clamp(15px,4vw,19px);letter-spacing:.22em;text-transform:uppercase;margin-bottom:3.2dvh}
+  .series-note{margin-top:3dvh;font-size:clamp(13px,3.6vw,16px);line-height:1.6;color:var(--graphite);max-width:32em}
+  .series-note b{color:var(--ink)}
+
+  .proof-frame{margin-top:3.4dvh;border:2px solid var(--ink);padding:6px;background:#fff;max-width:640px}
+  .proof-frame img{width:100%;display:block}
+  .proof-frame video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+  .proof-cap{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+
+  .link-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:3.4dvh}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;
+    padding:12px 18px;border:2px solid var(--ink);color:var(--ink);
+    font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.04em;
+    text-decoration:none;background:#fff;transition:background .15s,color .15s;
+    cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0;
+  }
+  .chip .play{font-size:11px}
+  .chip:hover,.chip:active{background:var(--ink);color:#fff}
+  .chip.solid{background:var(--ink);color:#fff}
+  .chip.solid:hover,.chip.solid:active{background:var(--red);border-color:var(--red)}
+  .chip[hidden]{display:none}
+
+  .ladder{margin-top:2.6dvh;display:flex;flex-direction:column;gap:1.5dvh}
+  .rung{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:14px}
+  .rung .n{font-family:var(--sans);font-weight:900;font-size:clamp(20px,6vw,34px);text-align:right;line-height:1}
+  .rung .n small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.14em;color:var(--faint);margin-top:3px}
+  .rung .strip{height:9.5dvh;overflow:hidden;border:1px solid var(--hair)}
+  .rung .strip img{width:100%;height:100%;object-fit:cover;object-position:left center;display:block;filter:grayscale(1)}
+  .rung.hot .n{color:var(--red)}
+  .rung.hot .strip{border-color:var(--ink);border-width:2px}
+
+  .steps{margin-top:2.8dvh;display:flex;flex-direction:column}
+  .step{
+    display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:baseline;
+    padding:1.7dvh 0;border-top:1px solid var(--hair);
+  }
+  .step:last-child{border-bottom:1px solid var(--hair)}
+  .step .no{font-family:var(--sans);font-weight:900;font-size:clamp(22px,6vw,34px);line-height:1}
+  .step h3{font-size:clamp(15px,4.2vw,19px);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+  .step p{margin-top:4px;font-size:clamp(13.5px,3.8vw,16px);line-height:1.55;color:var(--graphite);max-width:36em}
+
+  .pipe{margin-top:3dvh;display:flex;flex-direction:column}
+  .stage{
+    display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:baseline;
+    padding:1.45dvh 0;border-top:1px solid var(--hair);
+    font-size:clamp(13.5px,3.9vw,17px);
+  }
+  .stage:last-child{border-bottom:1px solid var(--hair)}
+  .stage .code{font-weight:700;color:var(--faint)}
+  .stage .who{color:var(--graphite);text-align:right;font-size:.86em}
+  .stage b{text-transform:uppercase;letter-spacing:.03em}
+
+  .budget-grid{margin-top:3.4dvh;display:grid;grid-template-columns:1fr}
+  .brow{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:2dvh 0;border-top:1px solid var(--hair);
+  }
+  .brow:last-child{border-bottom:1px solid var(--hair)}
+  .brow .pct{font-size:clamp(14px,4vw,18px);color:var(--graphite)}
+  .brow .amt{font-family:var(--sans);font-weight:900;font-size:clamp(34px,10vw,72px);line-height:1;letter-spacing:-.01em}
+  .brow.hero .amt{color:var(--red)}
+  .promo{margin-top:3dvh;font-size:clamp(15px,4.2vw,19px);line-height:1.6}
+  .promo b{font-family:var(--sans);font-weight:900;font-size:1.35em}
+
+  .asks{margin-top:3dvh;display:flex;flex-direction:column}
+  .ask{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:baseline;padding:2dvh 0;border-top:1px solid var(--hair)}
+  .ask:last-child{border-bottom:1px solid var(--hair)}
+  .ask .no{font-family:var(--sans);font-weight:900;font-size:clamp(22px,6vw,34px);color:var(--red);line-height:1}
+  .ask h3{font-size:clamp(17px,4.8vw,22px);font-weight:700;text-transform:uppercase}
+  .ask p{margin-top:4px;font-size:clamp(13.5px,3.8vw,16px);line-height:1.55;color:var(--graphite);max-width:36em}
+
+  .end-scene{text-align:center;align-items:center}
+  .fade-out{font-size:clamp(16px,4.6vw,22px);letter-spacing:.3em;text-transform:uppercase}
+  .end-drawing{margin:4dvh auto 0;width:min(64vw,420px)}
+  .end-drawing img{width:100%;display:block}
+  .disclaimer{margin:4dvh auto 0;max-width:38em;font-size:12.5px;line-height:1.7;color:var(--graphite)}
+  .end-byline{margin-top:3dvh;font-size:clamp(11px,3.2vw,14px);letter-spacing:.06em}
+  .end-jp{font-family:var(--jp);margin-top:10px;font-size:13px;letter-spacing:.28em;color:var(--faint)}
+
+  .dress-main{margin-top:2.6dvh}
+  .dress-main img{aspect-ratio:16/9;object-fit:cover}
+  .dress-grid{margin-top:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:640px}
+  .dress-btn{
+    padding:0;border:2px solid var(--hair);background:#fff;cursor:pointer;
+    -webkit-appearance:none;appearance:none;border-radius:0;line-height:0;
+  }
+  .dress-btn img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .dress-btn[aria-pressed="true"]{border-color:var(--red)}
+  .dress-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  @media (min-width:900px){.dress-grid{grid-template-columns:repeat(11,1fr);max-width:880px}}
+
+  .rail{
+    position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:10;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .rail button{
+    width:24px;height:24px;border:0;background:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:0;
+  }
+  .rail button::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    border:1.5px solid var(--ink);background:transparent;transition:background .2s,transform .2s;
+  }
+  .rail button.on::before{background:var(--ink);transform:scale(1.35)}
+
+  @media (min-width:900px){
+    .rung{grid-template-columns:110px 1fr}
+    .title-drawing{width:min(44vw,560px,46dvh)}
+  }
+  @media (max-height:640px){
+    h1{font-size:clamp(36px,11vw,72px)}
+    .title-drawing{width:min(56vw,380px);margin-top:2dvh}
+    .rung .strip{height:8dvh}
+    .step{padding:1.1dvh 0}
+    .stage{padding:1dvh 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .deck{scroll-behavior:auto}
+    .swipe-hint .arrow{animation:none}
+  }
+
+  .quote{
+    margin-top:3dvh;border:2px solid var(--ink);padding:clamp(16px,4vw,26px);
+    font-size:clamp(16px,4.4vw,22px);line-height:1.55;font-style:italic;max-width:32em;background:#fff;
+  }
+  .quote .who{display:block;margin-top:12px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--graphite)}
+  .letter{margin-top:2.2dvh;font-size:clamp(12.5px,3.35vw,15.5px);line-height:1.55;max-width:38em}
+  #demo .rung .strip{height:8dvh}
+  #demo .ladder{gap:1.1dvh;margin-top:2dvh}
+  .letter p + p{margin-top:.95em}
+  .letter .subject{font-weight:700}
+  .letter .sig{margin-top:1.4em}
+  .statement .red{color:var(--red)}
+</style>
+
+<base href="../">
+<style>
+/* Landscape 16:9 for Teams share — same scenes, text and design; geometry only */
+.scene{padding:4dvh 6vw}
+.inner{max-width:1280px}
+.slug{font-size:clamp(15px,2.2dvh,20px)}
+p.body{font-size:clamp(18px,2.9dvh,26px);max-width:44em}
+.series-note{font-size:clamp(16px,2.6dvh,23px);max-width:46em;margin-top:2.2dvh}
+.statement{font-size:clamp(44px,11dvh,104px)}
+.fade-in{font-size:clamp(16px,2.4dvh,21px);margin-bottom:2dvh}
+h1{font-size:min(clamp(52px,7.2vw,104px),15dvh);margin-top:1.2dvh}
+.title-scene{padding-top:3dvh}
+.title-drawing{width:min(34vw,440px,38dvh);margin-top:2dvh}
+.subtitle{font-size:clamp(17px,2.8dvh,24px);margin-top:1.6dvh}
+.jp{font-size:clamp(14px,2.2dvh,19px)}
+.byline{font-size:clamp(13px,2dvh,17px);padding-top:1.5dvh}
+.swipe-hint{display:none}
+.proof-frame{max-width:min(920px,118dvh);margin-top:2.2dvh}
+#mood .proof-frame{max-width:min(760px,86dvh)}
+.dress-grid{max-width:min(920px,118dvh);grid-template-columns:repeat(11,1fr)}
+.quote{font-size:clamp(19px,3.2dvh,28px);max-width:40em;padding:22px 28px;margin-top:2.2dvh}
+.step{padding:1.25dvh 0}
+.step h3{font-size:clamp(17px,2.7dvh,23px)}
+.step p{font-size:clamp(15px,2.4dvh,20px);max-width:52em}
+.step .no,.ask .no{font-size:clamp(26px,4.4dvh,38px)}
+.ask{padding:1.5dvh 0}
+.ask h3{font-size:clamp(19px,3dvh,25px)}
+.ask p{font-size:clamp(15px,2.4dvh,20px);max-width:52em}
+.stage{padding:1.05dvh 0;font-size:clamp(16px,2.6dvh,22px)}
+.brow{padding:1.4dvh 0}
+.brow .amt{font-size:clamp(40px,8.5dvh,76px)}
+.brow .pct{font-size:clamp(16px,2.6dvh,22px)}
+.promo{font-size:clamp(17px,2.8dvh,24px);max-width:48em}
+.letter{font-size:clamp(14.5px,2.25dvh,19px);max-width:62em;line-height:1.5}
+.chip{font-size:16px;padding:14px 22px}
+.link-row{margin-top:2.4dvh}
+#demo .rung .strip{height:7.2dvh}
+.rung .n{font-size:clamp(24px,4.2dvh,38px)}
+.end-drawing{width:min(30vw,380px,36dvh);margin-top:2.5dvh}
+.fade-out{font-size:clamp(20px,3.4dvh,28px)}
+.disclaimer{font-size:14px;margin-top:2.5dvh}
+.bg-frame{width:min(72vw,1100px)}
+.scene-no{font-size:13px}
+</style>
+</head>
+<body>
+
+<nav class="rail" id="rail" aria-label="Scenes"></nav>
+
+<main class="deck" id="deck">
+
+  <section class="scene title-scene" id="title" aria-label="Title">
+    <div class="inner">
+      <p class="title-kicker">Application — Executive Director</p>
+      <h1><span class="word word-enterprise">Enterprise</span><span class="thin">Agency</span><span class="word">Platform</span></h1>
+      <p class="subtitle">A new mechanism between audience and business.<br><b>One registry. One control plane.</b></p>
+      <p class="jp">Prepared for Ken, Sony Pictures</p>
+      <figure class="title-drawing px" data-px="0.10">
+        <img src="assets/title-tsarina.jpg" alt="Pencil drawing of a tsarina descending the grand staircase of a palace">
+        <figcaption>Fig. 1 — The demonstration project, in pencil</figcaption>
+      </figure>
+    </div>
+    <div class="inner">
+      <p class="byline">Pavel Cherkashin · Mindrock<br><span class="nowrap">Not an official Sony document</span></p>
+      <p class="swipe-hint">Swipe<span class="arrow" aria-hidden="true">↓</span></p>
+    </div>
+  </section>
+
+  <section class="scene" id="proof" aria-label="The five-second proof">
+    <span class="scene-no">SC. 01</span>
+    <div class="inner">
+      <p class="slug">The Five-Second Proof</p>
+      <div class="rule"></div>
+      <p class="body">The demonstration first. The argument follows.</p>
+      <figure class="proof-frame">
+        <video id="proofVideo" controls playsinline muted preload="auto" poster="assets/five-second-poster.jpg" src="assets/five-second-proof-dog.mp4" aria-label="Five-second proof: the palace scene, fade out, then Nicholas XIV — the dog asleep under the sign"></video>
+        <figcaption class="proof-cap"><span>Nicholas XIV — demonstration</span><span>11 sec · fade out</span></figcaption>
+      </figure>
+      <div class="link-row">
+        <button class="chip solid" id="soundBtn" type="button"><span class="play" aria-hidden="true">▶</span> Play with sound</button>
+      </div>
+      <p class="series-note">What follows is the proposition this demonstration was built to test.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="thesis" aria-label="The thesis">
+    <span class="scene-no">SC. 02</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-24.jpg" alt=""></div>
+    <div class="inner">
+      <p class="fade-in">Fade In:</p>
+      <p class="slug">The Thesis</p>
+      <div class="rule"></div>
+      <p class="statement">Not 5%<br>better<span class="red">.</span></p>
+      <p class="series-note">Agents do not merely improve existing processes. They introduce a <b>new mechanism</b> through which audiences commission, assemble, and pay for content.</p>
+      <p class="series-note">As generation becomes abundant, the underlying technology depreciates toward a commodity. Durable value moves to <b>catalog, rights, trust, and distribution.</b></p>
+    </div>
+  </section>
+
+  <section class="scene" id="problem" aria-label="The consumer request">
+    <span class="scene-no">SC. 03</span>
+    <div class="bg-frame px" data-px="-0.14" aria-hidden="true"><img src="assets/pencil-08.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">The Consumer Request</p>
+      <div class="rule"></div>
+      <blockquote class="quote">“Assemble a forty-minute episode: my favourite actors, Imperial Russia, comedy at the edge. This evening, assemble the same episode as PG-13, for family viewing.”
+        <span class="who">The viewer, addressing a personal agent</span>
+      </blockquote>
+      <p class="series-note">One work, several lawful versions — language, rating, duration, and price — assembled at the time of viewing, under the rights holder’s mandate.</p>
+      <p class="series-note"><b>The fixed cut is no longer the product. The mandate is.</b></p>
+    </div>
+  </section>
+
+  <section class="scene" id="demo" aria-label="The demonstration — Nicholas XIV">
+    <span class="scene-no">SC. 04</span>
+    <div class="inner">
+      <p class="slug">The Demonstration — Nicholas XIV</p>
+      <div class="rule"></div>
+      <p class="body dim">Produced on a home tailnet from free and open components — not to rival a Sony production, but to establish whether an agent-directed process can operate today. It can. Hosted platforms declined the subject; sharding removed the dependency.</p>
+      <p class="series-note"><b>Pencil density 1 : 2 : 4 : 8 : 16 : 32</b> — anchors, generated material, checks.</p>
+      <div class="ladder">
+        <div class="rung px" data-px="0.05"><div class="n">1<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-01fps.jpg" alt="Storyboard strip at 1 keyframe per second"></div></div>
+        <div class="rung px" data-px="0.08"><div class="n">2<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-02fps.jpg" alt="Storyboard strip at 2 keyframes per second"></div></div>
+        <div class="rung px" data-px="0.11"><div class="n">4<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-04fps.jpg" alt="Storyboard strip at 4 keyframes per second"></div></div>
+        <div class="rung px" data-px="0.14"><div class="n">8<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-08fps.jpg" alt="Storyboard strip at 8 keyframes per second"></div></div>
+        <div class="rung px" data-px="0.17"><div class="n">16<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-16fps.jpg" alt="Storyboard strip at 16 keyframes per second"></div></div>
+        <div class="rung hot px" data-px="0.20"><div class="n">32<small>KEY / SEC</small></div><div class="strip"><img src="assets/strip-32fps.jpg" alt="Storyboard strip at 32 keyframes per second"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="viewing" aria-label="How viewing changed">
+    <span class="scene-no">SC. 05</span>
+    <div class="bg-frame px" data-px="-0.14" aria-hidden="true"><img src="assets/pencil-12.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">How Viewing Changed</p>
+      <div class="rule"></div>
+      <p class="statement"><span class="strike">One cut</span><br>for every<br>viewer?</p>
+      <p class="series-note"><b>Phone first.</b> Vertical, muted, in a feed. <b>Personal version:</b> language, rating, cut, and quality per viewer.</p>
+      <p class="series-note"><b>Rights travel with the content</b> — price and provenance attached to the master, not to a file copy. The platform must serve this, not only internal tools.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="mood" aria-label="Mood board — switch the dress">
+    <span class="scene-no">SC. 06</span>
+    <div class="inner">
+      <p class="slug">Mood Board — One Parameter Changes</p>
+      <div class="rule"></div>
+      <p class="body dim">The dress changes; light, weather, time of day, and story follow. Select a version:</p>
+      <figure class="proof-frame dress-main">
+        <img id="dressMain" src="assets/dress-00-blue.jpg" alt="The tsarina on the palace staircase in the selected dress">
+        <figcaption class="proof-cap"><span id="dressName">Blue — the original</span><span id="dressMood">Palace light</span></figcaption>
+      </figure>
+      <div class="dress-grid" id="dressGrid" role="group" aria-label="Choose a dress">
+        <button class="dress-btn" type="button" aria-pressed="true" data-src="assets/dress-00-blue.jpg" data-name="Blue — the original" data-mood="Palace light" aria-label="Blue dress, the original"><img src="assets/dress-00-blue.jpg" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-01.webp" data-name="Emerald" data-mood="Resolve" aria-label="Emerald dress"><img src="assets/dress-01.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-02.webp" data-name="The wardrobe surrenders" data-mood="All dresses at once" aria-label="All dresses at once"><img src="assets/dress-02.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-03.webp" data-name="Blue, morning light" data-mood="Same dress, new light" aria-label="Blue dress in morning light"><img src="assets/dress-03.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-04.webp" data-name="Red" data-mood="The escape" aria-label="Red dress"><img src="assets/dress-04.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-05.webp" data-name="White" data-mood="Winter light, snow at the windows" aria-label="White dress, winter light"><img src="assets/dress-05.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-06.webp" data-name="Gold" data-mood="Chandelier light" aria-label="Gold dress"><img src="assets/dress-06.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-07.webp" data-name="Black" data-mood="Dusk" aria-label="Black dress at dusk"><img src="assets/dress-07.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-08.webp" data-name="Pink" data-mood="Spring morning" aria-label="Pink dress, spring morning"><img src="assets/dress-08.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-09.webp" data-name="Violet" data-mood="Dusk, a plan is brewing" aria-label="Violet dress at dusk"><img src="assets/dress-09.webp" alt=""></button>
+        <button class="dress-btn" type="button" aria-pressed="false" data-src="assets/dress-10.webp" data-name="Lavender" data-mood="And Grom the spaniel, with a shoe" aria-label="Lavender dress with the spaniel"><img src="assets/dress-10.webp" alt=""></button>
+      </div>
+      <p class="series-note">The same staircase — <b>eleven versions of the scene.</b> Pre-computed here; live assembly is the next stage.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="commerce" aria-label="Monetization">
+    <span class="scene-no">SC. 07</span>
+    <div class="bg-frame px" data-px="-0.10" aria-hidden="true"><img src="assets/pencil-12.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Monetization — Consent-Based Integration</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><div><h3>The personal agent</h3><p>Between advertiser and consumer there now stands an intermediary whose loyalty is to the consumer. That trust is the asset.</p></div></div>
+        <div class="step"><div class="no">2</div><div><h3>Consent</h3><p>Advertiser integration is deep and disclosed, and proceeds only with the consent of the agent acting on the viewer’s behalf.</p></div></div>
+        <div class="step"><div class="no">3</div><div><h3>Transaction</h3><p>Pause. Select the dress. The mood board is the storefront — the garment, the shoes, the complete look; royalties in addition to distribution.</p></div></div>
+        <div class="step"><div class="no">4</div><div><h3>The ledger</h3><p>Every showing and every payment accounted for in an immutable ledger. Rights and price travel with the master.</p></div></div>
+      </div>
+      <p class="series-note">Commerce is not an addition to the personal version. <b>It is what the personal version is for.</b></p>
+    </div>
+  </section>
+
+  <section class="scene" id="numbers" aria-label="Numbers">
+    <span class="scene-no">SC. 08</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-20.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Numbers — The Excel Model</p>
+      <div class="rule"></div>
+      <p class="body dim">The model behind the demonstration, open for examination:</p>
+      <div class="budget-grid">
+        <div class="brow"><span class="pct">sheets</span><span class="amt">4</span></div>
+        <div class="brow"><span class="pct">cells</span><span class="amt">487</span></div>
+        <div class="brow hero"><span class="pct">formulas</span><span class="amt">150</span></div>
+      </div>
+      <p class="promo">The model estimates this ecosystem could reach <b>$1T</b> in annual turnover within the next few years. An illustrative 5% share represents <b>$50B</b> — an ecosystem projection, not a Sony revenue forecast. Derivation inside.</p>
+      <div class="link-row">
+        <a class="chip solid" href="excel/" target="_blank" rel="noopener">Open the model ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="sony" aria-label="Why Sony, why now">
+    <span class="scene-no">SC. 09</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-16.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Why Sony — Why Now</p>
+      <div class="rule"></div>
+      <p class="statement">Technology<br>depreciates<span class="red">.</span><br>Catalog<br>endures<span class="red">.</span></p>
+      <p class="series-note">A software stack can be replicated at negligible cost; a company whose value rests on software alone may ultimately be valued for its property and its art collection.</p>
+      <p class="series-note"><b>Sony’s catalog retains value across decades and regimes.</b> Media owners are, at this moment, the best-positioned participants in the market.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="proposal" aria-label="The proposal">
+    <span class="scene-no">SC. 10</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-24.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">The Proposal</p>
+      <div class="rule"></div>
+      <p class="statement">Mandates,<br>not<br><span class="strike">passwords.</span></p>
+      <p class="series-note"><b>Registry.</b> Every agent listed with owner, scope, and status. <b>Control plane.</b> One place to grant, limit, and revoke access.</p>
+      <p class="series-note">Delegation with a time limit — TTL up to 24 hours, logged. <b>Audit:</b> every action traced to a mandate and a person.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="architecture" aria-label="Technical architecture">
+    <span class="scene-no">SC. 11</span>
+    <div class="bg-frame px" data-px="-0.10" aria-hidden="true"><img src="assets/pencil-28.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Technical Architecture</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step"><div class="no">1</div><div><h3>Identity</h3><p>did:key per agent; scoped mandates, TTL up to 24 hours, revocable.</p></div></div>
+        <div class="step"><div class="no">2</div><div><h3>Registry</h3><p>Owner, scope, and status for every agent; admission checks before first use.</p></div></div>
+        <div class="step"><div class="no">3</div><div><h3>Pipeline</h3><p>Steps defined as code; a failed check stops delivery.</p></div></div>
+        <div class="step"><div class="no">4</div><div><h3>Master + metadata</h3><p>64 fps picture and 192 kHz audio beside the standard 24 fps version. Rights, price, and provenance per frame; C2PA for provenance.</p></div></div>
+        <div class="step"><div class="no">5</div><div><h3>Delivery</h3><p>Content in density chunks, cached at the edge, assembled at view time.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="sharding" aria-label="Sharding">
+    <span class="scene-no">SC. 12</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-01.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Scale — No Platform Lock-In</p>
+      <div class="rule"></div>
+      <p class="statement">Sharding</p>
+      <p class="series-note"><b>Freedom from platforms.</b> The work is divided into independent shards. Each shard runs anywhere — Sony infrastructure, any cloud, on-premises, at the edge. Move a shard; retain the platform. No single vendor sets the terms, and no vendor’s refusal stops production.</p>
+      <p class="series-note"><b>Scaling without a ceiling.</b> Additional capacity is additional shards. Agents, mandates, and content chunks distribute across them; there is no central bottleneck.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="control" aria-label="Control plane">
+    <span class="scene-no">SC. 13</span>
+    <div class="inner">
+      <p class="slug">Control Plane — One Mandate, End to End</p>
+      <div class="rule"></div>
+      <p class="body dim">Basis: the MCP/A2A Charter and Know Your Agent work, already written and in use.</p>
+      <div class="pipe">
+        <div class="stage"><span class="code">00</span><b>Register</b><span class="who">owner + scope</span></div>
+        <div class="stage"><span class="code">10</span><b>Admit</b><span class="who">checks before first use</span></div>
+        <div class="stage"><span class="code">20</span><b>Mandate</b><span class="who">scoped, TTL ≤ 24 h</span></div>
+        <div class="stage"><span class="code">30</span><b>Execute</b><span class="who">agent acts</span></div>
+        <div class="stage"><span class="code">40</span><b>Check</b><span class="who">failed check stops delivery</span></div>
+        <div class="stage"><span class="code">50</span><b>Audit</b><span class="who">action → mandate → person</span></div>
+        <div class="stage"><span class="code">60</span><b>Revoke</b><span class="who">access taken back</span></div>
+        <div class="stage"><span class="code">70</span><b>Report</b><span class="who">cost per finished second</span></div>
+        <div class="stage"><span class="code">90</span><b>Archive</b><span class="who">master + provenance</span></div>
+      </div>
+      <p class="series-note">Measured in our own tests: generation preserves the picture and drifts in timing. <b>Anchors and a fixed audio grid correct that.</b> Full figures are in the model.</p>
+    </div>
+  </section>
+
+  <section class="scene" id="role" aria-label="The role, first 90 days">
+    <span class="scene-no">SC. 14</span>
+    <div class="bg-frame px" data-px="-0.10" aria-hidden="true"><img src="assets/pencil-04.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">The Role — First 90 Days</p>
+      <div class="rule"></div>
+      <div class="steps">
+        <div class="step"><div class="no">30</div><div><h3>Map</h3><p>Days 1–30: the agents in use — owner, mandate, risk.</p></div></div>
+        <div class="step"><div class="no">60</div><div><h3>Registry live</h3><p>Days 31–60: registry and identity on one real workflow.</p></div></div>
+        <div class="step"><div class="no">90</div><div><h3>Production</h3><p>Days 61–90: one production sequence through the same checks.</p></div></div>
+        <div class="step"><div class="no">✓</div><div><h3>Measured by</h3><p>Agents registered, mandates revoked on time, cost per finished second.</p></div></div>
+        <div class="step"><div class="no">CV</div><div><h3>Background</h3><p>Microsoft, Adobe, GVA Capital ($30M to $500M). I direct agents and verify their work; this presentation is a sample.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="terms" aria-label="Terms — MIT licence">
+    <span class="scene-no">SC. 15</span>
+    <div class="bg-frame px" data-px="-0.12" aria-hidden="true"><img src="assets/pencil-20.jpg" alt=""></div>
+    <div class="inner">
+      <p class="slug">Terms — Demonstration Materials</p>
+      <div class="rule"></div>
+      <p class="statement">MIT<span class="red">.</span></p>
+      <p class="series-note">All demonstration materials are released under the <b>MIT licence</b>. Sony may use, adapt, and circulate them internally without restriction. The request is for consideration, not for protection of the technology.</p>
+      <p class="series-note"><b>Technology is becoming abundant. People who understand how to build with it remain scarce.</b></p>
+    </div>
+  </section>
+
+  <section class="scene" id="action" aria-label="Action item">
+    <span class="scene-no">SC. 16</span>
+    <div class="inner">
+      <p class="slug">Action Item</p>
+      <div class="rule"></div>
+      <div class="asks">
+        <div class="ask"><div class="no">1</div><div><h3>Thirty minutes</h3><p>A conversation on the proposition, the demonstration, and the first ninety days.</p></div></div>
+        <div class="ask"><div class="no">2</div><div><h3>Internal circulation</h3><p>The materials may be forwarded within Sony Pictures for consideration. They are MIT-licensed.</p></div></div>
+        <div class="ask"><div class="no">3</div><div><h3>Examination</h3><p>The Excel model is open: 4 sheets, 487 cells, 150 formulas. Questions may also be put to the agent; it is hosted by Mindrock and does not form part of this proposal.</p></div></div>
+      </div>
+      <div class="link-row">
+        <a class="chip solid" href="agent/" target="_blank" rel="noopener">Ask the agent ↗</a>
+        <a class="chip" href="excel/" target="_blank" rel="noopener">Excel model ↗</a>
+        <a class="chip" href="#cover">Cover letter ↓</a>
+        <a class="chip" href="mailto:minutta@gmail.com?subject=Enterprise%20Agency%20Platform">minutta@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="cover" aria-label="Cover letter">
+    <span class="scene-no">SC. 17</span>
+    <div class="inner">
+      <p class="slug">Cover Letter</p>
+      <div class="rule"></div>
+      <div class="letter">
+        <p class="subject lp">Subject: Tomorrow — a possible future, in five seconds</p>
+        <p class="lp">Dear Ken,</p>
+        <p class="lp">We live in a remarkable time. Agents are not another way to squeeze five percent out of existing processes. They are a fundamentally new mechanism between the consumer and the business.</p>
+        <p class="lp">Technology is losing its value and becoming a raw material, because the consumer is beginning to understand that he can simply say: "Assemble a forty-minute episode where my favourite actors live in Tsarist Russia, funny, on the edge. Then in the evening assemble the same episode again — only PG-13, for the family."</p>
+        <p class="lp">To test this hypothesis, I ran a project on my home tailnet, on free resources. The task was not to shoot a series no worse than Sony's. The task was to show how the production process can be arranged, and how far ready-made open-source components already go. The result is a whole series about Nicholas XIV. It was also a test of sharding: the network platforms would not take on the Tsar, and sharding went around them.</p>
+      </div>
+      <p class="series-note">Continued ↓</p>
+    </div>
+  </section>
+
+  <section class="scene" id="cover2" aria-label="Cover letter, continued">
+    <span class="scene-no">SC. 18</span>
+    <div class="inner">
+      <p class="slug">Cover Letter — Continued</p>
+      <div class="rule"></div>
+      <div class="letter">
+        <p class="lp">Along the way, a clear road to monetisation appeared: deep integration of advertisers, with the consent of the agent who represents the person. This is a profound shift, because between the advertiser and the consumer there now stands a disinterested intermediary whom the person trusts completely. In our model, this market reaches a trillion dollars of turnover within the next few years; even five percent of it could become the main line of revenue for Sony Pictures.</p>
+        <p class="lp">I would very much like to build this opportunity at Sony, and to prove myself doing it. Media companies are strategically the best positioned right now: the technology stack will be devalued instantly, and companies whose future rests only on SaaS will be worth the price of their real estate and their art collection. Sony holds a catalogue that will still have value in a hundred years, under any government.</p>
+        <p class="lp">I have prepared demo materials and would like to pass them inside the company for consideration:</p>
+        <p class="lp">https://pashamango.github.io/enterprise-agency-platform/</p>
+        <p class="lp">Everything in them is under the MIT licence. Use it however you wish. Technology is worth nothing now; people who understand this technology are worth their weight in gold.</p>
+        <p class="lp">Looking forward to tomorrow.</p>
+        <p class="sig lp">/Pavel Cherkashin/ muse·a2a</p>
+      </div>
+      <div class="link-row">
+        <button class="chip solid" id="copyLetter" type="button">Copy the letter</button>
+        <a class="chip" href="mailto:minutta@gmail.com?subject=Enterprise%20Agency%20Platform">minutta@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene end-scene" id="end" aria-label="Fade out">
+    <div class="inner">
+      <p class="fade-out">Fade Out.</p>
+      <figure class="end-drawing px" data-px="0.08">
+        <img src="assets/pencil-32.jpg" alt="Final pencil keyframe of the staircase scene">
+      </figure>
+      <p class="disclaimer">Prepared for Ken, Sony Pictures. Not an official Sony document, and nothing here is endorsed by or affiliated with Sony. The Pencil Density demonstration is one production example; the proposal is the platform. The question agent is hosted by Mindrock and is not part of this proposal.</p>
+      <p class="end-byline">/Pavel Cherkashin/ muse·a2a</p>
+      <p class="end-jp">Mindrock</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var scenes = Array.prototype.slice.call(deck.querySelectorAll('.scene'));
+  var rail = document.getElementById('rail');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  scenes.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Go to scene ' + (i + 1) + ' of ' + scenes.length);
+    b.addEventListener('click', function(){
+      scenes[i].scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+    });
+    rail.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(rail.children);
+
+  // Bookmarks/tabs: #proof, #mood, #sharding ... open straight at that scene,
+  // and the address follows the scene so a tab can be pre-opened per element.
+  function sceneIndexFromHash(){
+    var id = (window.location.hash || '').replace('#', '');
+    for (var i = 0; i < scenes.length; i++) if (scenes[i].id === id) return i;
+    return -1;
+  }
+  function jumpTo(i){
+    if (i < 0 || i >= scenes.length) return;
+    var prev = deck.style.scrollBehavior;
+    deck.style.scrollBehavior = 'auto';
+    deck.scrollTop = i * deck.clientHeight;
+    deck.style.scrollBehavior = prev;
+  }
+  jumpTo(sceneIndexFromHash());
+  window.addEventListener('hashchange', function(){ jumpTo(sceneIndexFromHash()); });
+  document.addEventListener('keydown', function(e){
+    var cur = Math.round(deck.scrollTop / deck.clientHeight);
+    var next = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') next = cur + 1;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') next = cur - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = scenes.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    next = Math.max(0, Math.min(scenes.length - 1, next));
+    scenes[next].scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+  });
+
+  var layers = Array.prototype.slice.call(deck.querySelectorAll('[data-px]')).map(function(el){
+    return {el: el, speed: parseFloat(el.getAttribute('data-px')) || 0, bg: el.classList.contains('bg-frame')};
+  });
+
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var vh = deck.clientHeight;
+    var idx = Math.round(deck.scrollTop / vh);
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === idx); });
+    if (scenes[idx] && window.location.hash !== '#' + scenes[idx].id) {
+      try { history.replaceState(null, '', '#' + scenes[idx].id); } catch (err) {}
+    }
+    if (reduced) return;
+    layers.forEach(function(L){
+      var r = L.el.closest('.scene').getBoundingClientRect();
+      var offset = (r.top + r.height / 2 - vh / 2) * L.speed;
+      if (L.bg) {
+        L.el.style.transform = 'translate(-50%, calc(-50% + ' + offset.toFixed(1) + 'px))';
+      } else {
+        L.el.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+      }
+    });
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }
+  deck.addEventListener('scroll', onScroll, {passive: true});
+  window.addEventListener('resize', onScroll);
+  update();
+  var dressMain = document.getElementById('dressMain');
+  var dressName = document.getElementById('dressName');
+  var dressMood = document.getElementById('dressMood');
+  var dressBtns = Array.prototype.slice.call(document.querySelectorAll('.dress-btn'));
+  dressBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      dressBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      dressMain.src = btn.getAttribute('data-src');
+      dressName.textContent = btn.getAttribute('data-name');
+      dressMood.textContent = btn.getAttribute('data-mood');
+    });
+  });
+  var proof = document.getElementById('proofVideo');
+  var soundBtn = document.getElementById('soundBtn');
+  function playProof(){
+    var p = proof.play();
+    if (p && p.catch) {
+      p.catch(function(){
+        if (!proof.muted) {
+          proof.muted = true;
+          if (soundBtn) soundBtn.hidden = false;
+          proof.play().catch(function(){});
+        }
+      });
+    }
+  }
+  if (proof && soundBtn) {
+    soundBtn.addEventListener('click', function(){
+      proof.muted = false;
+      proof.volume = 1;
+      proof.currentTime = 0;
+      soundBtn.hidden = true;
+      playProof();
+    });
+    proof.addEventListener('volumechange', function(){
+      soundBtn.hidden = !proof.muted;
+    });
+  }
+  if (proof && !reduced && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.intersectionRatio >= 0.6) { playProof(); }
+        else if (e.intersectionRatio < 0.25) { proof.pause(); }
+      });
+    }, {root: deck, threshold: [0, 0.25, 0.6]}).observe(proof);
+  }
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('copyLetter');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var parts = Array.prototype.slice.call(document.querySelectorAll('.lp')).map(function(el){
+      return el.innerText.trim();
+    });
+    var text = parts.join('\n\n');
+    function done(){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy the letter'; }, 2400); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select the text above'; }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
