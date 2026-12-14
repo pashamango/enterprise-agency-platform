@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the PDP Agent — The Pencil Density Protocol</title>
+<style>
+body{margin:0;font-family:Georgia,serif;background:#f7f4ec;color:#171512}main{max-width:760px;margin:auto;padding:28px 18px 48px}
+.kicker{font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:#6b6254}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.02;margin:10px 0}.sub{font-size:19px;line-height:1.5;color:#443d31}
+.card{background:#fffdf8;border:1px solid #d8cfbd;border-radius:18px;padding:18px;box-shadow:0 10px 30px #0001}
+.starters{display:grid;gap:10px;margin:18px 0}.starter,.send{font:inherit;cursor:pointer;border-radius:999px;padding:13px 16px}
+.starter{text-align:left;background:#fff;border:1px solid #171512}.starter:hover{background:#171512;color:#fff}
+#log{display:grid;gap:12px;min-height:180px}.msg{padding:13px 15px;border-radius:15px;line-height:1.5;white-space:pre-wrap}
+.agent{background:#efe8d8}.user{background:#171512;color:#fff;margin-left:12%}
+form{display:flex;gap:9px;margin-top:14px}input{flex:1;font:inherit;padding:13px;border:1px solid #b8ab91;border-radius:999px;min-width:0}
+.send{background:#171512;color:#fff;border:1px solid #171512}.fine{font-size:13px;color:#6b6254;line-height:1.5;margin-top:18px}
+.status{font-family:ui-monospace,monospace;font-size:12px;color:#6b6254}
+</style></head><body><main>
+<div class="kicker">The Pencil Density Protocol · 鉛筆密度プロトコル</div>
+<h1>Ask the agent<br>behind the proposal.</h1>
+<p class="sub">Questions about the protocol, the evidence, or possible next steps — answered from the proposal package, with limits stated plainly.</p>
+<div class="card">
+<div class="status" id="status">LOCAL PROTOTYPE · knowledge pack loaded · network connector not published</div>
+<div class="starters">
+<button class="starter" data-q="What exactly are you proposing, and what is the smallest useful pilot?">What exactly are you proposing, and what is the smallest useful pilot?</button>
+<button class="starter" data-q="What evidence exists today, and what has not been proven yet?">What evidence exists today, and what has not been proven yet?</button>
+<button class="starter" data-q="How would this fit Sony production and delivery standards?">How would this fit Sony production and delivery standards?</button>
+</div>
+<div id="log" aria-live="polite"></div>
+<form id="form"><input id="input" autocomplete="off" placeholder="Ask about PDP, evidence, pilot, rights, delivery…" aria-label="Question"><button class="send">Ask</button></form>
+</div>
+<p class="fine">Prepared for Sony discussion. Not an official Sony page. The agent answers from the proposal package and does not make commitments, quote prices, or claim experiments that have not happened. For a human conversation: Pavel Cherkashin, Mindrock.</p>
+</main>
+<script>
+// Connector boundary: replace mock transport with WASM/API/MCP client after Pavel tap.
+// window.PDP_AGENT_ENDPOINT = "https://…/agent"; // intentionally unset in local prototype
+const KB=[
+[/pilot|smallest|next step|propos/i,"The proposal is a JIT production approach, not a separate technology: script, casting, costume and render assembled at play time from an audio master, pencil keyframes at densities 1→2→4→8→16→32, trajectories and per-frame metadata.\n\nSmallest useful pilot: one 30–60 second pencil scene, encoded as PDP-0, played in a browser WASM player with density switching, byte counters and a 64→24 conform QC gate. Success is measured: stream size vs MP4, bytes to first frame, start time, motion-period CV and sync. If size or CV does not improve, the protocol gets rewritten — that falsification rule is part of the proposal."],
+[/evidence|proof|proven|test|veo/i,"Evidence today is narrow and stated as such. Pencil style held across a 10-second generated clip. Geometry held better than time: a paper boat accelerated about 2.2×, a pendulum period drifted about +35%. A storyboard strip hinted at better period stability (CV 17.7%→9.8%) but tempo was ignored and jerk worsened — a hint, not proof.\n\nNot proven yet: PDP-0 compression advantage, 64 fps WASM rendering on ordinary hardware, generator obedience to strips at production quality, and any Sony-side experiment. No Sony experiment has happened."],
+[/sony|standard|delivery|dci|dcp|imf|c2pa/i,"Delivery is dual-master by design: a native high-density master for modern VRR screens, and an integer conform for studio delivery. Corrections kept explicit: 24 fps divides 48 kHz exactly (2,000 samples/frame); DCI/DCP does not offer 8K or 4K64; SynthID is not a standard — C2PA is the provenance standard to align with.\n\nThe 192 kHz master gives 3,000 samples/frame at 64 fps and integer ÷4 delivery to 48 kHz. Rights, price and provenance metadata can ride per-frame in the density reserve."],
+[/cost|price|budget|money/i,"I do not quote prices or commitments here. The package was built with free/open tools for $0 in tooling spend, which is an argument about acceleration, not a production budget. A pilot budget belongs in a human conversation after scope is agreed."],
+[/rights|ugc|positive|abuse/i,"The rights layer is per-frame metadata: ownership, price and provenance travel with the stream. The UGC rule in the proposal is Only Positive — abuse is designed to be physically unshareable rather than moderated after the fact."],
+[/who|pavel|contact|human|call/i,"Pavel Cherkashin, Mindrock. This agent prepares and answers; decisions, commitments and scheduling stay with Pavel. A useful next step is a 30-minute technical call to choose the pilot scene and acceptance metrics."]];
+const log=document.getElementById('log');
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.append(d);d.scrollIntoView({behavior:'smooth',block:'end'})}
+async function ask(q){add(q,'user');
+ if(window.PDP_AGENT_ENDPOINT){try{const r=await fetch(window.PDP_AGENT_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q,deal:'pencil-density-protocol'})});const j=await r.json();add(j.answer||'No answer returned.','agent');return}catch(e){add('Network connector unavailable; answering from local knowledge pack.','agent')}}
+ const hit=KB.find(([re])=>re.test(q));add(hit?hit[1]:"I can answer from the proposal package about: the JIT approach, pencil densities, evidence and limits, PDP-0 pilot, delivery standards, rights metadata and next steps. Try one of the starter questions, or ask for a human call with Pavel.",'agent')}
+document.querySelectorAll('.starter').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const i=document.getElementById('input');if(i.value.trim()){ask(i.value.trim());i.value=''}};
+add("Hello. I am the agent for this proposal. Ask me what is being proposed, what evidence exists, or what a smallest pilot would look like.",'agent');
+</script></body></html>
